@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#9fd8f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Uzair's Mixer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Uzair's cement mixer</title>
+<meta name="claude:search" content="A cement mixer truck game for a young child. Drag or tap cement, sand and water into the mixer, hold a big red button to spin the drum while the truck shakes and rumbles, then pour the cement to build a path. Bright cartoon construction scene with a yellow and orange mixer truck.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#23303b;--sky:#9fd8f0;--ground:#e0b77a;--edge:#c99a5b;--red:#d62828;--green:#2a9d4b;--orange:#f77f00;--yel:#ffc233}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#groundFull{position:fixed;left:0;right:0;bottom:0;background:var(--ground);border-top:8px solid var(--edge)}
+#stage{position:absolute;width:844px;height:390px;transform-origin:0 0}
+.cloud{position:absolute;background:#fff;opacity:.85;border-radius:30px;animation:drift 40s linear infinite alternate}
+@keyframes drift{to{transform:translateX(-120px)}}
+#truck{position:absolute;left:400px;top:70px;width:440px;height:280px}
+#truck svg{display:block;overflow:visible}
+#body{transition:none}
+#funnel.jig{animation:jig .35s}
+@keyframes jig{30%{transform:translateY(-6px)}60%{transform:translateY(2px)}}
+#stream .flow{animation:flow .4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+#driver{opacity:0;transition:opacity .4s}
+#walker{position:absolute;left:22px;top:142px;width:92px;height:184px;transition:left 2s linear,opacity .3s}
+#walker .armWave{transform-origin:30px 98px;animation:wave 1.2s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(18deg)}}
+#walker.walking svg{animation:bob .32s ease-in-out infinite alternate}
+#walker.walking .armWave{animation:none}
+@keyframes bob{to{transform:translateY(-6px)}}
+.chips{position:absolute;left:24px;top:16px;display:flex;gap:8px}
+.chips span{padding:5px 14px;border-radius:20px;background:#fff;font-size:15px;font-weight:700}
+.chips span.on{background:var(--yel)}.chips span.done{background:#bfe8c9}
+h1{position:absolute;left:24px;top:52px;margin:0;font-size:34px;line-height:1.05;font-weight:700}
+#say{position:absolute;left:24px;top:94px;margin:0;font-size:17px;line-height:1.3;width:330px}
+#items{position:absolute;left:124px;top:186px;display:flex;gap:10px;transition:opacity .4s}
+.item{position:relative;width:80px;height:100px;border:0;border-radius:20px;background:#fff;box-shadow:0 5px 0 #b8875a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;touch-action:none}
+.item span{font-size:15px;font-weight:700;line-height:1}
+.item .tick{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--green);display:none;place-items:center}
+.item.done{background:#e6f5ea}.item.done .tick{display:grid}.item.done svg{opacity:.45}
+.item:active{transform:translateY(3px);box-shadow:0 2px 0 #b8875a}
+#hint{position:absolute;left:330px;top:92px;pointer-events:none;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.ghost{position:absolute;width:72px;height:70px;margin:-35px 0 0 -36px;pointer-events:none;z-index:20;transition:none}
+.ghost.fly{transition:left .5s ease-in,top .5s ease-in,transform .5s ease-in}
+#mixBtn{position:absolute;left:78px;top:146px;width:156px;height:156px;border-radius:50%;border:8px solid #fff;background:var(--red);box-shadow:0 8px 0 #8a1717;color:#fff;font-size:36px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;touch-action:none;transition:transform .08s}
+#mixBtn.held{transform:translateY(6px) scale(.97);box-shadow:0 2px 0 #8a1717}
+#mixBtn svg{width:46px;height:46px}
+#mixBtn.held svg{animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{position:absolute;left:24px;width:260px}
+.bar div:first-child{display:flex;justify-content:space-between;font-size:16px;font-weight:700}
+.track{height:18px;border-radius:10px;background:#fff;margin-top:4px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--ink)}
+.track i{display:block;height:100%;width:0;background:var(--orange)}
+#mixBar{top:318px}#pourBar{top:150px;width:200px}#pourBar .track i{background:#8f989f}
+#mold{position:absolute;left:236px;top:296px;width:200px;height:42px;border:7px solid #a0522d;border-top:0;border-radius:0 0 6px 6px;overflow:hidden}
+#mold i{position:absolute;left:0;right:0;bottom:0;height:0;background:#8f989f}
+#mold i::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:#a9b1b7}
+.big{border:0;border-radius:36px;color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 26px;height:62px}
+#again{position:absolute;left:24px;top:206px;background:#1d4e89;box-shadow:0 6px 0 #123358}
+#hornBtn{position:absolute;left:712px;top:160px;width:108px;height:116px;border:0;background:transparent;border-radius:16px}
+.corner{position:absolute;right:14px;top:12px;width:50px;height:50px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 #6fb3cf;display:grid;place-items:center;padding:0;z-index:5}
+#popWrap{position:absolute;inset:0;background:rgba(20,40,60,.45);display:none;align-items:center;justify-content:center;z-index:30}
+#popWrap.show{display:flex}
+#pop{width:420px;background:#fff;border-radius:28px;box-shadow:0 10px 0 var(--edge);padding:20px 24px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes popin{from{transform:scale(.5);opacity:0}}
+#pop h2{margin:0;font-size:36px;line-height:1.05}#pop p{margin:0;font-size:18px}
+.stars{display:flex;align-items:flex-end;gap:6px}.stars svg{width:40px;height:40px}.stars svg:nth-child(2){width:56px;height:56px}
+#pourGo{background:var(--green);box-shadow:0 6px 0 #1a6b31;width:230px}
+.puff{position:absolute;width:18px;height:18px;border-radius:50%;background:#cfd6db;pointer-events:none;animation:puff 1s ease-out forwards}
+@keyframes puff{to{transform:translate(-20px,-46px) scale(2.6);opacity:0}}
+.conf{position:absolute;top:-20px;width:10px;height:16px;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(440px) rotate(720deg)}}
+.hide{display:none!important}
+#turn{position:fixed;inset:0;background:var(--sky);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;z-index:50;padding:24px}
+#turn.show{display:flex}#turn p{font-size:24px;font-weight:700;margin:0}
+#turn button{border:0;background:#fff;border-radius:24px;padding:10px 22px;font-size:18px;box-shadow:0 4px 0 #6fb3cf}
+</style>
+<div id="groundFull"></div>
+<div id="stage">
+  <div class="cloud" style="left:600px;top:34px;width:120px;height:34px"></div>
+  <div class="cloud" style="left:640px;top:18px;width:60px;height:40px"></div>
+  <div class="cloud" style="left:420px;top:52px;width:80px;height:24px;animation-duration:55s"></div>
+  <div class="chips" id="chips"><span>1. Fill</span><span>2. Mix</span><span>3. Pour</span></div>
+  <h1 id="title">Fill the mixer!</h1>
+  <p id="say">Drag each one into the funnel on top of the truck.</p>
+  <div id="mold"><i id="moldFill"></i></div>
+  <div id="truck"><svg id="truckSvg" viewBox="-10 -30 440 280" width="440" height="280" fill="none" aria-hidden="true">
+<defs><clipPath id="dclip"><path d="M58 82 L140 50 Q190 41 242 54 L302 76 L302 144 L242 166 Q190 179 140 170 L58 138 Z"></path></clipPath><clipPath id="win"><path d="M318 78 L364 78 L382 130 L318 130 Z"></path></clipPath></defs>
+<ellipse cx="215" cy="222" rx="190" ry="10" fill="#000000" opacity=".15"></ellipse>
+<g id="body">
+<rect x="298" y="44" width="9" height="40" rx="3" fill="#56646e" stroke="#23303b" stroke-width="3"></rect>
+<rect x="28" y="166" width="362" height="18" rx="6" fill="#3a4750"></rect>
+<path d="M110 166 L150 128 L170 128 L150 166 Z M250 166 L268 136 L288 136 L282 166 Z" fill="#56646e"></path>
+<g transform="rotate(14 180 110)">
+<path d="M58 82 L140 50 Q190 41 242 54 L302 76 L302 144 L242 166 Q190 179 140 170 L58 138 Z" fill="#f77f00"></path>
+<g clip-path="url(#dclip)"><g id="stripes" opacity=".92"><rect x="-120" y="-60" width="22" height="300" fill="#ffffff" transform="rotate(28 -120 110)"></rect><rect x="-58" y="-60" width="22" height="300" fill="#ffffff" transform="rotate(28 -58 110)"></rect><rect x="4" y="-60" width="22" height="300" fill="#ffffff" transform="rotate(28 4 110)"></rect><rect x="66" y="-60" width="22" height="300" fill="#ffffff" transform="rotate(28 66 110)"></rect><rect x="128" y="-60" width="22" height="300" fill="#ffffff" transform="rotate(28 128 110)"></rect><rect x="190" y="-60" width="22" height="300" fill="#ffffff" transform="rotate(28 190 110)"></rect><rect x="252" y="-60" width="22" height="300" fill="#ffffff" transform="rotate(28 252 110)"></rect><rect x="314" y="-60" width="22" height="300" fill="#ffffff" transform="rotate(28 314 110)"></rect><rect x="376" y="-60" width="22" height="300" fill="#ffffff" transform="rotate(28 376 110)"></rect></g></g>
+<path d="M58 82 L140 50 Q190 41 242 54 L302 76 L302 144 L242 166 Q190 179 140 170 L58 138 Z" stroke="#23303b" stroke-width="5" stroke-linejoin="round"></path>
+<path id="nm1" d="M104 106 Q195 80 292 104" fill="none"></path>
+<path id="nm2" d="M120 136 Q198 122 280 134" fill="none"></path>
+<text font-family="Fredoka, sans-serif" font-size="31" font-weight="700" fill="#ffffff" stroke="#23303b" stroke-width="7" stroke-linejoin="round" paint-order="stroke" letter-spacing="1"><textPath href="#nm1" startOffset="50%" text-anchor="middle">UZAIR&#39;S</textPath></text>
+<text font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#ffc233" stroke="#23303b" stroke-width="5" stroke-linejoin="round" paint-order="stroke" letter-spacing="1.5"><textPath href="#nm2" startOffset="50%" text-anchor="middle">CEMENT MIXER</textPath></text>
+<ellipse cx="58" cy="110" rx="12" ry="29" fill="#2b2b2b" stroke="#23303b" stroke-width="4"></ellipse>
+</g>
+<g id="funnel"><path d="M44 34 L92 34 L76 66 L60 66 Z" fill="#56646e" stroke="#23303b" stroke-width="4" stroke-linejoin="round"></path></g>
+<g id="chute"><path d="M58 96 L4 150 L20 162 L70 110 Z" fill="#9aa5ad" stroke="#23303b" stroke-width="4" stroke-linejoin="round"></path></g>
+<path d="M306 172 L306 82 Q306 66 322 66 L368 66 Q380 66 386 80 L404 130 L404 172 Z" fill="#ffc233" stroke="#23303b" stroke-width="5" stroke-linejoin="round"></path>
+<path d="M318 78 L364 78 L382 130 L318 130 Z" fill="#cdeefa"></path>
+<path id="seat" d="M326 130 L326 98 Q326 90 336 90 L350 90 Q358 90 358 98 L358 130 Z" fill="#5b6b78"></path>
+<g id="driver" clip-path="url(#win)">
+<path d="M322 140 Q322 124 342 124 Q362 124 362 140 Z" fill="#eef1f5" stroke="#2c4a7a" stroke-width="2.5"></path>
+<path d="M338 124 L342 132 L346 124" fill="#a9d3ee" stroke="#2c4a7a" stroke-width="2"></path>
+<image href="uzair-face.png" x="327" y="92" width="30" height="36.6"></image>
+<path d="M324 100 Q324 80 342 80 Q360 80 360 100 Z" fill="#ffd60a" stroke="#23303b" stroke-width="2.5" stroke-linejoin="round"></path>
+<path d="M342 81 V99" stroke="#e0a800" stroke-width="3" stroke-linecap="round"></path>
+<rect x="320" y="97" width="44" height="5.5" rx="2.5" fill="#ffd60a" stroke="#23303b" stroke-width="2.5"></rect>
+</g>
+<path d="M318 78 L364 78 L382 130 L318 130 Z" fill="none" stroke="#23303b" stroke-width="4" stroke-linejoin="round"></path>
+<circle cx="344" cy="151" r="14" fill="#f77f00" stroke="#23303b" stroke-width="3.5"></circle>
+<text x="344" y="157.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#ffffff">U</text>
+<rect x="388" y="146" width="18" height="12" rx="3" fill="#fff2b3" stroke="#23303b" stroke-width="3"></rect>
+<rect x="300" y="166" width="110" height="10" rx="4" fill="#23303b"></rect>
+</g>
+<g id="stream" opacity="0">
+<path d="M14 158 C2 178 4 196 -8 214" stroke="#7d8790" stroke-width="18" stroke-linecap="round"></path>
+<path class="flow" d="M14 160 C4 178 6 194 -6 210" stroke="#a5aeb5" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 12"></path>
+</g>
+<g class="wheel"><circle cx="92" cy="192" r="26" fill="#2b3238"></circle><circle cx="92" cy="192" r="11" fill="#c9d1d6"></circle><circle cx="92" cy="192" r="4" fill="#2b3238"></circle></g><g class="wheel"><circle cx="154" cy="192" r="26" fill="#2b3238"></circle><circle cx="154" cy="192" r="11" fill="#c9d1d6"></circle><circle cx="154" cy="192" r="4" fill="#2b3238"></circle></g><g class="wheel"><circle cx="352" cy="192" r="26" fill="#2b3238"></circle><circle cx="352" cy="192" r="11" fill="#c9d1d6"></circle><circle cx="352" cy="192" r="4" fill="#2b3238"></circle></g>
+</svg></div>
+  <button id="hornBtn" aria-label="Honk the horn"></button>
+  <div id="walker"><svg viewBox="0 0 100 200" width="92" height="184" fill="none" aria-hidden="true" style="overflow: visible">
+<ellipse cx="50" cy="192" rx="34" ry="5" fill="#000000" opacity=".15"></ellipse>
+<g class="legL"><rect x="34" y="132" width="14" height="50" rx="5" fill="#3b5b8c"></rect><ellipse cx="40" cy="186" rx="11" ry="6" fill="#2b2b2b"></ellipse></g>
+<g class="legR"><rect x="52" y="132" width="14" height="50" rx="5" fill="#3b5b8c"></rect><ellipse cx="61" cy="186" rx="11" ry="6" fill="#2b2b2b"></ellipse></g>
+<g class="armWave"><path d="M30 98 L12 62" stroke="#eef1f5" stroke-width="13" stroke-linecap="round"></path><circle cx="11" cy="58" r="7" fill="#c98a5c"></circle></g>
+<path d="M71 98 L84 128" stroke="#eef1f5" stroke-width="13" stroke-linecap="round"></path><circle cx="86" cy="132" r="7" fill="#c98a5c"></circle>
+<path d="M26 104 Q26 86 50 86 Q74 86 74 104 L74 140 Q74 146 68 146 L32 146 Q26 146 26 140 Z" fill="#eef1f5" stroke="#23303b" stroke-width="3"></path>
+<path d="M29 100 L43 100 L43 120 L29 120 Z" fill="#1f3a6b"></path><path d="M58 110 L71 110 L71 126 L58 126 Z" fill="#1f3a6b"></path>
+<path d="M50 88 V146" stroke="#4a6fa5" stroke-width="2.5"></path><path d="M42 87 Q50 95 58 87" fill="#a9d3ee" stroke="#23303b" stroke-width="2"></path>
+<image href="uzair-face.png" x="24" y="30" width="52" height="63.5"></image>
+<path d="M19 47 Q19 12 50 12 Q81 12 81 47 Z" fill="#ffd60a" stroke="#23303b" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M50 14 V46" stroke="#e0a800" stroke-width="5" stroke-linecap="round"></path>
+<rect x="12" y="43" width="76" height="9" rx="4.5" fill="#ffd60a" stroke="#23303b" stroke-width="3"></rect>
+</svg></div>
+  <div id="items"><button class="item" data-k="cement" aria-label="Cement"><svg viewBox="0 0 72 70" width="58" height="56" aria-hidden="true"><path d="M8 14 Q10 4 22 6 L52 6 Q64 4 64 16 L62 56 Q60 64 50 64 L20 64 Q10 64 10 56 Z" fill="#c9c3b6" stroke="#4d473d" stroke-width="3"></path><rect x="16" y="26" width="40" height="14" rx="3" fill="#ffffff"></rect><text x="36" y="36.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="#3d3a33" font-family="Fredoka, sans-serif">CEMENT</text></svg><span>Cement</span><b class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"></path></svg></b></button><button class="item" data-k="sand" aria-label="Sand"><svg viewBox="0 0 72 70" width="58" height="56" aria-hidden="true"><path d="M10 30 L62 30 L56 64 L16 64 Z" fill="#e9573f" stroke="#4d2a1f" stroke-width="3"></path><path d="M12 30 Q36 6 60 30 Z" fill="#f2c46d" stroke="#7a5a1f" stroke-width="3"></path><path d="M18 30 Q36 0 54 30" stroke="#4d2a1f" stroke-width="3" fill="none"></path></svg><span>Sand</span><b class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"></path></svg></b></button><button class="item" data-k="water" aria-label="Water"><svg viewBox="0 0 72 70" width="58" height="56" aria-hidden="true"><path d="M10 24 L62 24 L56 64 L16 64 Z" fill="#3a86ff" stroke="#163a7a" stroke-width="3"></path><ellipse cx="36" cy="24" rx="26" ry="6" fill="#9cc9ff" stroke="#163a7a" stroke-width="3"></ellipse><path d="M14 24 Q36 -2 58 24" stroke="#163a7a" stroke-width="3" fill="none"></path></svg><span>Water</span><b class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"></path></svg></b></button></div>
+  <svg id="hint" width="120" height="110" viewBox="0 0 120 110" fill="none" aria-hidden="true"><path d="M8 100 C20 40 60 14 104 18" stroke="#23303b" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"></path><path d="M92 6 L108 18 L92 30" stroke="#23303b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  <button id="mixBtn" class="hide" aria-label="Hold to mix"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"></path></svg>MIX</button>
+  <div class="bar hide" id="mixBar"><div><span>Mixing…</span><span id="mixPct">0%</span></div><div class="track"><i id="mixFill"></i></div></div>
+  <div class="bar hide" id="pourBar"><div><span>Path</span><span id="pourPct">0%</span></div><div class="track"><i id="pourFill"></i></div></div>
+  <button id="again" class="big hide"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5"></path></svg>Again</button>
+  <button class="corner" id="soundBtn" aria-label="Sound on"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#23303b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path id="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"></path><path id="mute" d="M16 9l6 6M22 9l-6 6" style="display:none"></path></svg></button>
+  <div id="fx"></div>
+  <div id="popWrap"><div id="pop">
+    <div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffc233" stroke="#23303b" stroke-width="1.5" stroke-linejoin="round"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffc233" stroke="#23303b" stroke-width="1.5" stroke-linejoin="round"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffc233" stroke="#23303b" stroke-width="1.5" stroke-linejoin="round"></path></svg></div>
+    <h2>Cement is ready!</h2>
+    <p>Great mixing, builder!</p>
+    <button id="pourGo" class="big"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l8 4M12 10c0 4 2 5 2 8M17 14c0 2 1 3 1 5"></path></svg>Pour it</button>
+  </div></div>
+</div>
+<div id="turn"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#23303b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M20 9a8 8 0 0 1 0 6M21 15l-1 0 0-1"></path></svg><p>Turn the phone sideways!</p><button id="turnOk">Play anyway</button></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const ART = {"cement": "<path d=\"M8 14 Q10 4 22 6 L52 6 Q64 4 64 16 L62 56 Q60 64 50 64 L20 64 Q10 64 10 56 Z\" fill=\"#c9c3b6\" stroke=\"#4d473d\" stroke-width=\"3\"></path><rect x=\"16\" y=\"26\" width=\"40\" height=\"14\" rx=\"3\" fill=\"#ffffff\"></rect><text x=\"36\" y=\"36.5\" font-size=\"8.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#3d3a33\" font-family=\"Fredoka, sans-serif\">CEMENT</text>", "sand": "<path d=\"M10 30 L62 30 L56 64 L16 64 Z\" fill=\"#e9573f\" stroke=\"#4d2a1f\" stroke-width=\"3\"></path><path d=\"M12 30 Q36 6 60 30 Z\" fill=\"#f2c46d\" stroke=\"#7a5a1f\" stroke-width=\"3\"></path><path d=\"M18 30 Q36 0 54 30\" stroke=\"#4d2a1f\" stroke-width=\"3\" fill=\"none\"></path>", "water": "<path d=\"M10 24 L62 24 L56 64 L16 64 Z\" fill=\"#3a86ff\" stroke=\"#163a7a\" stroke-width=\"3\"></path><ellipse cx=\"36\" cy=\"24\" rx=\"26\" ry=\"6\" fill=\"#9cc9ff\" stroke=\"#163a7a\" stroke-width=\"3\"></ellipse><path d=\"M14 24 Q36 -2 58 24\" stroke=\"#163a7a\" stroke-width=\"3\" fill=\"none\"></path>"};
+const stage = $('stage'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let S = 1, phase = 'fill', done = new Set(), soundOn = true, turnDismissed = false;
+let holding = false, speed = 0, progress = 0, offset = 0, beat = 0, bounce = 0, pourT = 0, pouring = false;
+const FUNNEL = {x: 478, y: 132};
+
+/* ---------- layout ---------- */
+function fit() {
+  const W = innerWidth, H = innerHeight;
+  S = Math.min(W / 844, H / 390);
+  stage.style.transform = `scale(${S})`;
+  stage.style.left = (W - 844 * S) / 2 + 'px';
+  stage.style.top = (H - 390 * S) + 'px';
+  $('groundFull').style.height = (92 * S) + 'px';
+  $('groundFull').style.borderTopWidth = (8 * S) + 'px';
+  $('turn').classList.toggle('show', H > W * 1.1 && !turnDismissed);
+}
+addEventListener('resize', fit); fit();
+$('turnOk').onclick = () => { turnDismissed = true; fit(); };
+function toStage(e) { const r = stage.getBoundingClientRect(); return {x: (e.clientX - r.left) / S, y: (e.clientY - r.top) / S}; }
+
+/* ---------- sound ---------- */
+let ac, noiseBuf, eng;
+function audio() {
+  if (!soundOn) return;
+  try {
+    if (!ac) {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state === 'suspended') ac.resume();
+  } catch (e) { ac = null; }
+}
+const ok = () => ac && soundOn;
+function noise(type, freq, q) {
+  const s = ac.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+  const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
+  s.connect(f); s.start(); return f;
+}
+function tone(freq, dur, type = 'sine', vol = .2, when = 0, to) {
+  if (!ok()) return;
+  const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .05);
+}
+function glug() { tone(420, .35, 'sine', .25, 0, 110); tone(300, .25, 'sine', .15, .12, 90); }
+function plop() { tone(600, .15, 'sine', .15, 0, 1000); }
+function thunk() { tone(140, .18, 'square', .12, 0, 60); }
+function horn() { if (!ok()) return; [0, .32].forEach(w => { tone(392, .26, 'square', .07, w); tone(494, .26, 'square', .07, w); }); }
+function ding() { [880, 1320, 1760].forEach((f, i) => tone(f, .5, 'sine', .14, i * .12)); }
+function cheer() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .35, 'triangle', .14, i * .1)); }
+function engine() {
+  if (!ok() || eng) return;
+  const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 45;
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
+  const base = ac.createGain(); base.gain.value = 0;
+  const pulse = ac.createGain(); pulse.gain.value = .55;
+  o.connect(lp).connect(pulse).connect(base).connect(ac.destination); o.start();
+  const sl = noise('bandpass', 600, 1.2), slg = ac.createGain(); slg.gain.value = 0; sl.connect(slg).connect(ac.destination);
+  const pr = noise('lowpass', 480), prg = ac.createGain(); prg.gain.value = 0; pr.connect(prg).connect(ac.destination);
+  eng = {o, base, pulse, slg, prg};
+}
+function thump() {
+  if (!eng || !ok()) return;
+  const t = ac.currentTime;
+  eng.pulse.gain.cancelScheduledValues(t); eng.pulse.gain.setValueAtTime(1.25, t); eng.pulse.gain.setTargetAtTime(.55, t + .03, .09);
+}
+function soundFrame(now) {
+  if (!eng) return;
+  const t = ac.currentTime, on = soundOn ? 1 : 0;
+  eng.base.gain.setTargetAtTime(on * speed * .16, t, .08);
+  eng.o.frequency.setTargetAtTime(42 + progress * 30 + speed * 10, t, .1);
+  eng.slg.gain.setTargetAtTime(on * speed * (.04 + .03 * Math.sin(now / 160)), t, .05);
+  eng.prg.gain.setTargetAtTime(on * (pouring ? .1 : 0), t, .1);
+  if (pouring && soundOn && Math.random() < .08) tone(140 + Math.random() * 160, .12, 'sine', .08, 0, 80);
+}
+$('soundBtn').onclick = () => {
+  soundOn = !soundOn; $('waves').style.display = soundOn ? '' : 'none'; $('mute').style.display = soundOn ? 'none' : '';
+  $('soundBtn').setAttribute('aria-label', soundOn ? 'Sound on' : 'Sound off'); if (soundOn) audio();
+};
+addEventListener('pointerdown', audio, true);
+
+/* ---------- phases ---------- */
+function setChips(n) { [...$('chips').children].forEach((c, i) => { c.className = i === n ? 'on' : i < n ? 'done' : ''; }); }
+function show(id, on) { $(id).classList.toggle('hide', !on); }
+function text(t, s) { $('title').textContent = t; $('say').textContent = s; }
+
+function toFill() {
+  phase = 'fill'; done.clear(); progress = 0; pourT = 0; pouring = false;
+  document.querySelectorAll('.item').forEach(b => b.classList.remove('done'));
+  setChips(0); text('Fill the mixer!', 'Drag each one into the funnel on top of the truck.');
+  $('items').style.opacity = 1; show('items', true); show('hint', true);
+  show('mixBtn', false); show('mixBar', false); show('pourBar', false); show('again', false);
+  const w = $('walker'); w.style.transition = 'none'; w.style.left = '22px'; w.style.opacity = 1; w.classList.remove('walking');
+  $('driver').style.opacity = 0; $('seat').style.opacity = 1;
+  $('moldFill').style.height = '0%'; $('stream').style.opacity = 0; show('mold', false);
+  $('mixFill').style.width = '0%'; $('mixPct').textContent = '0%';
+}
+function addItem(k) {
+  if (done.has(k)) return;
+  done.add(k); glug();
+  const f = $('funnel'); f.classList.remove('jig'); void f.getBBox(); f.classList.add('jig');
+  document.querySelector(`.item[data-k="${k}"]`).classList.add('done');
+  show('hint', false);
+  if (done.size === 3) setTimeout(walkToTruck, 500);
+}
+function walkToTruck() {
+  phase = 'walk'; text('All in!', 'Uzair is jumping into the truck…');
+  $('items').style.opacity = 0;
+  const w = $('walker'); w.style.transition = ''; w.classList.add('walking');
+  requestAnimationFrame(() => { w.style.left = '640px'; });
+  setTimeout(() => {
+    w.style.opacity = 0; w.classList.remove('walking'); thunk();
+    $('driver').style.opacity = 1; $('seat').style.opacity = 0;
+    setTimeout(() => { horn(); toMix(); }, 350);
+  }, 2050);
+}
+function toMix() {
+  phase = 'mix'; show('items', false); setChips(1);
+  text('Mix it!', 'Hold the big red button to spin the drum.');
+  show('mixBtn', true); show('mixBar', true); engine();
+}
+function toReady() {
+  phase = 'ready'; holding = false; $('mixBtn').classList.remove('held'); ding();
+  setTimeout(() => $('popWrap').classList.add('show'), 500);
+}
+$('pourGo').onclick = () => {
+  $('popWrap').classList.remove('show'); phase = 'pour'; setChips(2);
+  show('mixBtn', false); show('mixBar', false); show('pourBar', true);
+  text('Pour!', 'Watch the cement fill the frame.');
+  engine(); pouring = true; $('stream').style.opacity = 1; show('mold', true);
+};
+function finish() {
+  phase = 'end'; pouring = false; $('stream').style.opacity = 0; cheer(); confetti();
+  [...$('chips').children].forEach(c => c.className = 'done');
+  text('Great job, Uzair!', 'You built a brand new path!');
+  show('pourBar', false); show('again', true);
+}
+$('again').onclick = () => { plop(); toFill(); };
+$('hornBtn').onclick = horn;
+
+/* ---------- drag / tap ingredients ---------- */
+document.querySelectorAll('.item').forEach(btn => {
+  let st = null, ghost = null;
+  const k = btn.dataset.k;
+  const mkGhost = p => {
+    ghost = document.createElement('div'); ghost.className = 'ghost';
+    ghost.innerHTML = `<svg viewBox="0 0 72 70" width="72" height="70">${ART[k]}</svg>`;
+    ghost.style.left = p.x + 'px'; ghost.style.top = p.y + 'px'; stage.appendChild(ghost);
+  };
+  const fly = () => {
+    const g = ghost; ghost = null; g.classList.add('fly'); void g.offsetWidth;
+    g.style.left = FUNNEL.x + 'px'; g.style.top = FUNNEL.y + 'px'; g.style.transform = 'scale(.3) rotate(160deg)';
+    setTimeout(() => { g.remove(); addItem(k); }, 500);
+  };
+  btn.addEventListener('pointerdown', e => {
+    if (phase !== 'fill' || done.has(k)) return;
+    e.preventDefault(); btn.setPointerCapture(e.pointerId); st = toStage(e); plop();
+  });
+  btn.addEventListener('pointermove', e => {
+    if (!st) return; const p = toStage(e);
+    if (!ghost && Math.hypot(p.x - st.x, p.y - st.y) > 8) mkGhost(p);
+    if (ghost) { ghost.style.left = p.x + 'px'; ghost.style.top = p.y + 'px'; }
+  });
+  const end = e => {
+    if (!st) return; const p = toStage(e); st = null;
+    if (!ghost) { const r = btn.getBoundingClientRect(), s = stage.getBoundingClientRect(); mkGhost({x: (r.left + r.width / 2 - s.left) / S, y: (r.top + r.height / 2 - s.top) / S}); return fly(); }
+    if (p.x > 410 && p.x < 650 && p.y > 50 && p.y < 260) fly();
+    else { const g = ghost; ghost = null; g.classList.add('fly'); const r = btn.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      g.style.left = (r.left + r.width / 2 - s.left) / S + 'px'; g.style.top = (r.top + r.height / 2 - s.top) / S + 'px'; setTimeout(() => g.remove(), 500); }
+  };
+  btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end);
+});
+
+/* ---------- mix button ---------- */
+const mb = $('mixBtn');
+mb.addEventListener('pointerdown', e => { if (phase !== 'mix') return; e.preventDefault(); mb.setPointerCapture(e.pointerId); holding = true; mb.classList.add('held'); });
+const release = () => { holding = false; mb.classList.remove('held'); };
+mb.addEventListener('pointerup', release); mb.addEventListener('pointercancel', release); mb.addEventListener('lostpointercapture', release);
+mb.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (phase === 'mix') { holding = true; mb.classList.add('held'); } } });
+mb.addEventListener('keyup', release);
+
+/* ---------- effects ---------- */
+function puff() {
+  if (reduce.matches) return;
+  const p = document.createElement('div'); p.className = 'puff';
+  p.style.left = '704px'; p.style.top = '132px'; $('fx').appendChild(p); setTimeout(() => p.remove(), 1000);
+}
+function confetti() {
+  if (reduce.matches) return;
+  const cols = ['#f77f00', '#ffc233', '#2a9d4b', '#3a86ff', '#d62828', '#ffffff'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div'); c.className = 'conf';
+    c.style.left = Math.random() * 844 + 'px'; c.style.background = cols[i % cols.length];
+    c.style.animationDelay = Math.random() * .8 + 's'; c.style.animationDuration = 1.8 + Math.random() * 1.4 + 's';
+    $('fx').appendChild(c); setTimeout(() => c.remove(), 4200);
+  }
+}
+
+/* ---------- loop ---------- */
+const stripes = $('stripes'), body = $('body'), wheels = document.querySelectorAll('.wheel');
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const want = phase === 'mix' && holding ? 1 : (phase === 'pour' || phase === 'end') && pouring ? -.45 : 0;
+  speed += (want - speed) * Math.min(1, dt * (want ? 2.5 : 1.6));
+  offset = (offset + speed * dt * (110 + progress * 170)) % 62;
+  stripes.setAttribute('transform', `translate(${offset.toFixed(1)} 0)`);
+  if (phase === 'mix' && speed > .4 && holding) {
+    progress = Math.min(1, progress + dt / 6);
+    $('mixFill').style.width = (progress * 100) + '%'; $('mixPct').textContent = Math.round(progress * 100) + '%';
+    if (progress >= 1) toReady();
+  }
+  const sp = Math.abs(speed);
+  beat += dt * sp * (1.7 + progress * 1.6);
+  if (beat >= 1) { beat -= 1; if (sp > .25) { bounce = reduce.matches ? 0 : 5 * sp; thump(); if (phase === 'mix') puff(); } }
+  bounce *= Math.pow(.0008, dt);
+  const wob = reduce.matches ? 0 : Math.sin(now / 45) * .9 * sp;
+  body.setAttribute('transform', `translate(${wob.toFixed(2)} ${(-bounce).toFixed(2)})`);
+  if (phase === 'pour' && pouring) {
+    pourT = Math.min(1, pourT + dt / 5);
+    $('moldFill').style.height = (pourT * 100) + '%';
+    $('pourFill').style.width = (pourT * 100) + '%'; $('pourPct').textContent = Math.round(pourT * 100) + '%';
+    if (pourT >= 1) finish();
+  }
+  if (ac) soundFrame(now);
+  requestAnimationFrame(loop);
+}
+toFill();
+requestAnimationFrame(loop);
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Uzair's Cement Mixer",
+  "short_name": "Uzair's Mixer",
+  "description": "Fill, mix and pour cement with Uzair's cement mixer truck.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#9fd8f0",
+  "theme_color": "#9fd8f0",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
