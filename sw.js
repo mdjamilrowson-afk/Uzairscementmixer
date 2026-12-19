@@ -1,7 +1,7 @@
 // Keeps the game working offline.
 // With internet: always loads the newest game from GitHub.
 // Without internet: uses the saved copy.
-const CACHE = 'mixer-v1';
+const CACHE = 'mixer-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './uzair-face.png'];
 
 self.addEventListener('install', e => {

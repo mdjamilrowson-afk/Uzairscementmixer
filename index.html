@@ -26,10 +26,10 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 <body>
 <style>
 #groundFull{position:fixed;left:0;right:0;bottom:0;background:var(--ground);border-top:8px solid var(--edge)}
-#stage{position:absolute;width:844px;height:390px;transform-origin:0 0}
+#stage{position:absolute;width:390px;height:844px;transform-origin:0 0}
 .cloud{position:absolute;background:#fff;opacity:.85;border-radius:30px;animation:drift 40s linear infinite alternate}
-@keyframes drift{to{transform:translateX(-120px)}}
-#truck{position:absolute;left:400px;top:70px;width:440px;height:280px}
+@keyframes drift{to{transform:translateX(-50px)}}
+#truck{position:absolute;left:8px;top:290px;width:440px;height:280px;transform:scale(.85);transform-origin:0 0}
 #truck svg{display:block;overflow:visible}
 #body{transition:none}
 #funnel.jig{animation:jig .35s}
@@ -37,47 +37,47 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #stream .flow{animation:flow .4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-22}}
 #driver{opacity:0;transition:opacity .4s}
-#walker{position:absolute;left:22px;top:142px;width:92px;height:184px;transition:left 2s linear,opacity .3s}
+#walker{position:absolute;left:14px;top:606px;width:92px;height:184px;transition:left 2s linear,top 2s linear,opacity .3s}
 #walker .armWave{transform-origin:30px 98px;animation:wave 1.2s ease-in-out infinite}
 @keyframes wave{50%{transform:rotate(18deg)}}
 #walker.walking svg{animation:bob .32s ease-in-out infinite alternate}
 #walker.walking .armWave{animation:none}
 @keyframes bob{to{transform:translateY(-6px)}}
-.chips{position:absolute;left:24px;top:16px;display:flex;gap:8px}
+.chips{position:absolute;left:20px;top:52px;display:flex;gap:8px}
 .chips span{padding:5px 14px;border-radius:20px;background:#fff;font-size:15px;font-weight:700}
 .chips span.on{background:var(--yel)}.chips span.done{background:#bfe8c9}
-h1{position:absolute;left:24px;top:52px;margin:0;font-size:34px;line-height:1.05;font-weight:700}
-#say{position:absolute;left:24px;top:94px;margin:0;font-size:17px;line-height:1.3;width:330px}
-#items{position:absolute;left:124px;top:186px;display:flex;gap:10px;transition:opacity .4s}
+h1{position:absolute;left:20px;top:96px;margin:0;font-size:36px;line-height:1.05;font-weight:700}
+#say{position:absolute;left:20px;top:142px;margin:0;font-size:17px;line-height:1.3;width:300px}
+#items{position:absolute;left:124px;top:680px;display:flex;gap:10px;transition:opacity .4s}
 .item{position:relative;width:80px;height:100px;border:0;border-radius:20px;background:#fff;box-shadow:0 5px 0 #b8875a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;touch-action:none}
 .item span{font-size:15px;font-weight:700;line-height:1}
 .item .tick{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--green);display:none;place-items:center}
 .item.done{background:#e6f5ea}.item.done .tick{display:grid}.item.done svg{opacity:.45}
 .item:active{transform:translateY(3px);box-shadow:0 2px 0 #b8875a}
-#hint{position:absolute;left:330px;top:92px;pointer-events:none;animation:pulse 1.2s ease-in-out infinite}
+#hint{position:absolute;left:0;top:280px;pointer-events:none;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 .ghost{position:absolute;width:72px;height:70px;margin:-35px 0 0 -36px;pointer-events:none;z-index:20;transition:none}
 .ghost.fly{transition:left .5s ease-in,top .5s ease-in,transform .5s ease-in}
-#mixBtn{position:absolute;left:78px;top:146px;width:156px;height:156px;border-radius:50%;border:8px solid #fff;background:var(--red);box-shadow:0 8px 0 #8a1717;color:#fff;font-size:36px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;touch-action:none;transition:transform .08s}
+#mixBtn{position:absolute;left:105px;top:548px;width:180px;height:180px;border-radius:50%;border:9px solid #fff;background:var(--red);box-shadow:0 8px 0 #8a1717;color:#fff;font-size:42px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;touch-action:none;transition:transform .08s}
 #mixBtn.held{transform:translateY(6px) scale(.97);box-shadow:0 2px 0 #8a1717}
-#mixBtn svg{width:46px;height:46px}
+#mixBtn svg{width:52px;height:52px}
 #mixBtn.held svg{animation:spin .6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.bar{position:absolute;left:24px;width:260px}
+.bar{position:absolute;left:40px;width:310px}
 .bar div:first-child{display:flex;justify-content:space-between;font-size:16px;font-weight:700}
 .track{height:18px;border-radius:10px;background:#fff;margin-top:4px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--ink)}
 .track i{display:block;height:100%;width:0;background:var(--orange)}
-#mixBar{top:318px}#pourBar{top:150px;width:200px}#pourBar .track i{background:#8f989f}
-#mold{position:absolute;left:236px;top:296px;width:200px;height:42px;border:7px solid #a0522d;border-top:0;border-radius:0 0 6px 6px;overflow:hidden}
+#mixBar{top:764px}#pourBar{top:620px}#pourBar .track i{background:#8f989f}
+#mold{position:absolute;left:4px;top:492px;width:230px;height:50px;border:7px solid #a0522d;border-top:0;border-radius:0 0 6px 6px;overflow:hidden}
 #mold i{position:absolute;left:0;right:0;bottom:0;height:0;background:#8f989f}
 #mold i::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:#a9b1b7}
 .big{border:0;border-radius:36px;color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 26px;height:62px}
-#again{position:absolute;left:24px;top:206px;background:#1d4e89;box-shadow:0 6px 0 #123358}
-#hornBtn{position:absolute;left:712px;top:160px;width:108px;height:116px;border:0;background:transparent;border-radius:16px}
-.corner{position:absolute;right:14px;top:12px;width:50px;height:50px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 #6fb3cf;display:grid;place-items:center;padding:0;z-index:5}
+#again{position:absolute;left:100px;top:690px;background:#1d4e89;box-shadow:0 6px 0 #123358}
+#hornBtn{position:absolute;left:277px;top:372px;width:84px;height:92px;border:0;background:transparent;border-radius:16px}
+.corner{position:absolute;right:14px;top:46px;width:50px;height:50px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 #6fb3cf;display:grid;place-items:center;padding:0;z-index:5}
 #popWrap{position:absolute;inset:0;background:rgba(20,40,60,.45);display:none;align-items:center;justify-content:center;z-index:30}
 #popWrap.show{display:flex}
-#pop{width:420px;background:#fff;border-radius:28px;box-shadow:0 10px 0 var(--edge);padding:20px 24px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
+#pop{width:342px;background:#fff;border-radius:28px;box-shadow:0 10px 0 var(--edge);padding:20px 24px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes popin{from{transform:scale(.5);opacity:0}}
 #pop h2{margin:0;font-size:36px;line-height:1.05}#pop p{margin:0;font-size:18px}
 .stars{display:flex;align-items:flex-end;gap:6px}.stars svg{width:40px;height:40px}.stars svg:nth-child(2){width:56px;height:56px}
@@ -85,7 +85,7 @@ h1{position:absolute;left:24px;top:52px;margin:0;font-size:34px;line-height:1.05
 .puff{position:absolute;width:18px;height:18px;border-radius:50%;background:#cfd6db;pointer-events:none;animation:puff 1s ease-out forwards}
 @keyframes puff{to{transform:translate(-20px,-46px) scale(2.6);opacity:0}}
 .conf{position:absolute;top:-20px;width:10px;height:16px;pointer-events:none;animation:fall 2.4s linear forwards}
-@keyframes fall{to{transform:translateY(440px) rotate(720deg)}}
+@keyframes fall{to{transform:translateY(900px) rotate(720deg)}}
 .hide{display:none!important}
 #turn{position:fixed;inset:0;background:var(--sky);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;z-index:50;padding:24px}
 #turn.show{display:flex}#turn p{font-size:24px;font-weight:700;margin:0}
@@ -93,9 +93,9 @@ h1{position:absolute;left:24px;top:52px;margin:0;font-size:34px;line-height:1.05
 </style>
 <div id="groundFull"></div>
 <div id="stage">
-  <div class="cloud" style="left:600px;top:34px;width:120px;height:34px"></div>
-  <div class="cloud" style="left:640px;top:18px;width:60px;height:40px"></div>
-  <div class="cloud" style="left:420px;top:52px;width:80px;height:24px;animation-duration:55s"></div>
+  <div class="cloud" style="left:230px;top:196px;width:110px;height:32px"></div>
+  <div class="cloud" style="left:262px;top:180px;width:56px;height:38px"></div>
+  <div class="cloud" style="left:70px;top:236px;width:80px;height:24px;animation-duration:55s"></div>
   <div class="chips" id="chips"><span>1. Fill</span><span>2. Mix</span><span>3. Pour</span></div>
   <h1 id="title">Fill the mixer!</h1>
   <p id="say">Drag each one into the funnel on top of the truck.</p>
@@ -158,7 +158,7 @@ h1{position:absolute;left:24px;top:52px;margin:0;font-size:34px;line-height:1.05
 <rect x="12" y="43" width="76" height="9" rx="4.5" fill="#ffd60a" stroke="#23303b" stroke-width="3"></rect>
 </svg></div>
   <div id="items"><button class="item" data-k="cement" aria-label="Cement"><svg viewBox="0 0 72 70" width="58" height="56" aria-hidden="true"><path d="M8 14 Q10 4 22 6 L52 6 Q64 4 64 16 L62 56 Q60 64 50 64 L20 64 Q10 64 10 56 Z" fill="#c9c3b6" stroke="#4d473d" stroke-width="3"></path><rect x="16" y="26" width="40" height="14" rx="3" fill="#ffffff"></rect><text x="36" y="36.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="#3d3a33" font-family="Fredoka, sans-serif">CEMENT</text></svg><span>Cement</span><b class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"></path></svg></b></button><button class="item" data-k="sand" aria-label="Sand"><svg viewBox="0 0 72 70" width="58" height="56" aria-hidden="true"><path d="M10 30 L62 30 L56 64 L16 64 Z" fill="#e9573f" stroke="#4d2a1f" stroke-width="3"></path><path d="M12 30 Q36 6 60 30 Z" fill="#f2c46d" stroke="#7a5a1f" stroke-width="3"></path><path d="M18 30 Q36 0 54 30" stroke="#4d2a1f" stroke-width="3" fill="none"></path></svg><span>Sand</span><b class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"></path></svg></b></button><button class="item" data-k="water" aria-label="Water"><svg viewBox="0 0 72 70" width="58" height="56" aria-hidden="true"><path d="M10 24 L62 24 L56 64 L16 64 Z" fill="#3a86ff" stroke="#163a7a" stroke-width="3"></path><ellipse cx="36" cy="24" rx="26" ry="6" fill="#9cc9ff" stroke="#163a7a" stroke-width="3"></ellipse><path d="M14 24 Q36 -2 58 24" stroke="#163a7a" stroke-width="3" fill="none"></path></svg><span>Water</span><b class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"></path></svg></b></button></div>
-  <svg id="hint" width="120" height="110" viewBox="0 0 120 110" fill="none" aria-hidden="true"><path d="M8 100 C20 40 60 14 104 18" stroke="#23303b" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"></path><path d="M92 6 L108 18 L92 30" stroke="#23303b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  <svg id="hint" width="390" height="420" viewBox="0 0 390 420" fill="none" aria-hidden="true"><path d="M262 384 C262 250 200 140 118 64" stroke="#23303b" stroke-width="4.5" stroke-dasharray="10 9" stroke-linecap="round"></path><path d="M112 88 L112 58 L140 62" stroke="#23303b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
   <button id="mixBtn" class="hide" aria-label="Hold to mix"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"></path></svg>MIX</button>
   <div class="bar hide" id="mixBar"><div><span>Mixing…</span><span id="mixPct">0%</span></div><div class="track"><i id="mixFill"></i></div></div>
   <div class="bar hide" id="pourBar"><div><span>Path</span><span id="pourPct">0%</span></div><div class="track"><i id="pourFill"></i></div></div>
@@ -172,29 +172,26 @@ h1{position:absolute;left:24px;top:52px;margin:0;font-size:34px;line-height:1.05
     <button id="pourGo" class="big"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l8 4M12 10c0 4 2 5 2 8M17 14c0 2 1 3 1 5"></path></svg>Pour it</button>
   </div></div>
 </div>
-<div id="turn"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#23303b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M20 9a8 8 0 0 1 0 6M21 15l-1 0 0-1"></path></svg><p>Turn the phone sideways!</p><button id="turnOk">Play anyway</button></div>
 <script>
 {
 const $ = id => document.getElementById(id);
 const ART = {"cement": "<path d=\"M8 14 Q10 4 22 6 L52 6 Q64 4 64 16 L62 56 Q60 64 50 64 L20 64 Q10 64 10 56 Z\" fill=\"#c9c3b6\" stroke=\"#4d473d\" stroke-width=\"3\"></path><rect x=\"16\" y=\"26\" width=\"40\" height=\"14\" rx=\"3\" fill=\"#ffffff\"></rect><text x=\"36\" y=\"36.5\" font-size=\"8.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#3d3a33\" font-family=\"Fredoka, sans-serif\">CEMENT</text>", "sand": "<path d=\"M10 30 L62 30 L56 64 L16 64 Z\" fill=\"#e9573f\" stroke=\"#4d2a1f\" stroke-width=\"3\"></path><path d=\"M12 30 Q36 6 60 30 Z\" fill=\"#f2c46d\" stroke=\"#7a5a1f\" stroke-width=\"3\"></path><path d=\"M18 30 Q36 0 54 30\" stroke=\"#4d2a1f\" stroke-width=\"3\" fill=\"none\"></path>", "water": "<path d=\"M10 24 L62 24 L56 64 L16 64 Z\" fill=\"#3a86ff\" stroke=\"#163a7a\" stroke-width=\"3\"></path><ellipse cx=\"36\" cy=\"24\" rx=\"26\" ry=\"6\" fill=\"#9cc9ff\" stroke=\"#163a7a\" stroke-width=\"3\"></ellipse><path d=\"M14 24 Q36 -2 58 24\" stroke=\"#163a7a\" stroke-width=\"3\" fill=\"none\"></path>"};
 const stage = $('stage'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let S = 1, phase = 'fill', done = new Set(), soundOn = true, turnDismissed = false;
-let holding = false, speed = 0, progress = 0, offset = 0, beat = 0, bounce = 0, pourT = 0, pouring = false;
-const FUNNEL = {x: 478, y: 132};
+let mq = 0, holding = false, speed = 0, progress = 0, offset = 0, beat = 0, bounce = 0, pourT = 0, pouring = false;
+const FUNNEL = {x: 74, y: 345};
 
 /* ---------- layout ---------- */
 function fit() {
   const W = innerWidth, H = innerHeight;
-  S = Math.min(W / 844, H / 390);
+  S = Math.min(W / 390, H / 844);
   stage.style.transform = `scale(${S})`;
-  stage.style.left = (W - 844 * S) / 2 + 'px';
-  stage.style.top = (H - 390 * S) + 'px';
-  $('groundFull').style.height = (92 * S) + 'px';
+  stage.style.left = (W - 390 * S) / 2 + 'px';
+  stage.style.top = (H - 844 * S) + 'px';
+  $('groundFull').style.height = (336 * S) + 'px';
   $('groundFull').style.borderTopWidth = (8 * S) + 'px';
-  $('turn').classList.toggle('show', H > W * 1.1 && !turnDismissed);
 }
 addEventListener('resize', fit); fit();
-$('turnOk').onclick = () => { turnDismissed = true; fit(); };
 function toStage(e) { const r = stage.getBoundingClientRect(); return {x: (e.clientX - r.left) / S, y: (e.clientY - r.top) / S}; }
 
 /* ---------- sound ---------- */
@@ -223,12 +220,58 @@ function tone(freq, dur, type = 'sine', vol = .2, when = 0, to) {
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
   o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .05);
 }
-function glug() { tone(420, .35, 'sine', .25, 0, 110); tone(300, .25, 'sine', .15, .12, 90); }
-function plop() { tone(600, .15, 'sine', .15, 0, 1000); }
-function thunk() { tone(140, .18, 'square', .12, 0, 60); }
-function horn() { if (!ok()) return; [0, .32].forEach(w => { tone(392, .26, 'square', .07, w); tone(494, .26, 'square', .07, w); }); }
-function ding() { [880, 1320, 1760].forEach((f, i) => tone(f, .5, 'sine', .14, i * .12)); }
-function cheer() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .35, 'triangle', .14, i * .1)); }
+function burst(type, f1, f2, dur, vol = .3, when = 0, q = 1) {
+  if (!ok()) return;
+  const t = ac.currentTime + when, src = ac.createBufferSource(); src.buffer = noiseBuf;
+  const f = ac.createBiquadFilter(); f.type = type; f.Q.value = q;
+  f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  src.connect(f).connect(g).connect(ac.destination); src.start(t, Math.random()); src.stop(t + dur + .05);
+}
+function pick() { tone(520, .09, 'sine', .14, 0, 820); }
+function itemSound(k) {
+  if (k === 'cement') {            // heavy bag: whump + dusty puff
+    tone(120, .3, 'sine', .4, 0, 45); burst('lowpass', 900, 200, .45, .25); burst('bandpass', 2500, 900, .35, .08, .05);
+  } else if (k === 'sand') {       // sand pouring: long shhhh
+    burst('bandpass', 4200, 1800, .8, .16, 0, .8); burst('highpass', 6000, 3000, .6, .06, .05);
+    tone(160, .2, 'sine', .15, 0, 70);
+  } else {                         // water: splash + glug glug
+    burst('bandpass', 1800, 500, .35, .22, 0, 1.5);
+    [0, .14, .28, .45].forEach((w, i) => tone(500 - i * 60, .13, 'sine', .22, .08 + w, 160 - i * 15));
+  }
+}
+function step(i) { burst('lowpass', 700 + (i % 2) * 200, 200, .09, .18); }
+function thunk() { tone(150, .2, 'square', .12, 0, 55); burst('lowpass', 600, 150, .15, .2); tone(1400, .04, 'square', .05, .12); }
+function starter() {             // rrr-rrr-VROOM
+  if (!ok()) return;
+  [0, .22].forEach(w => { tone(70, .18, 'sawtooth', .12, w, 95); burst('bandpass', 400, 300, .18, .1, w, 3); });
+  tone(55, .7, 'sawtooth', .18, .45, 120); burst('lowpass', 300, 900, .5, .15, .45);
+}
+function horn() {
+  if (!ok()) return;
+  [0, .34].forEach(w => {
+    const t = ac.currentTime + w, g = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.setValueAtTime(.12, t + .24); g.gain.linearRampToValueAtTime(0, t + .29);
+    [392, 494].forEach(f => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(lp); o.start(t); o.stop(t + .3); });
+    lp.connect(g).connect(ac.destination);
+  });
+}
+function click() { tone(900, .05, 'square', .08); }
+function blip(n) { tone(600 + n * 200, .15, 'triangle', .12); }
+function ding() {
+  [784, 988, 1175, 1568].forEach((f, i) => tone(f, .6, 'sine', .14, i * .1));
+  for (let i = 0; i < 8; i++) tone(2000 + Math.random() * 2500, .12, 'sine', .05, .35 + i * .06);
+}
+function beeper() { [0, .3, .6].forEach(w => tone(1050, .18, 'square', .07, w)); }
+function cheer() {
+  const mel = [[523, 0], [659, .12], [784, .24], [1047, .4], [784, .58], [1047, .7]];
+  mel.forEach(([f, w]) => { tone(f, .3, 'triangle', .16, w); tone(f / 2, .3, 'sine', .08, w); });
+  [0, .25, .5].forEach(w => burst('bandpass', 900, 1800, .6, .1, .7 + w, .7));   // "yaaay"
+  for (let i = 0; i < 10; i++) burst('highpass', 3000, 5000, .05, .12, .8 + Math.random() * 1.2);  // confetti pops
+}
+function whoosh() { burst('bandpass', 300, 2500, .45, .2, 0, .9); }
+function plop() { pick(); }
+function glug() { itemSound('water'); }
 function engine() {
   if (!ok() || eng) return;
   const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 45;
@@ -252,7 +295,8 @@ function soundFrame(now) {
   eng.o.frequency.setTargetAtTime(42 + progress * 30 + speed * 10, t, .1);
   eng.slg.gain.setTargetAtTime(on * speed * (.04 + .03 * Math.sin(now / 160)), t, .05);
   eng.prg.gain.setTargetAtTime(on * (pouring ? .1 : 0), t, .1);
-  if (pouring && soundOn && Math.random() < .08) tone(140 + Math.random() * 160, .12, 'sine', .08, 0, 80);
+  if (pouring && soundOn && Math.random() < .1) tone(120 + Math.random() * 180, .14, 'sine', .1, 0, 70);
+  if (speed > .5 && soundOn && Math.random() < .05 + progress * .08) burst('bandpass', 1500 + Math.random() * 1500, 800, .05, .05, 0, 4);
 }
 $('soundBtn').onclick = () => {
   soundOn = !soundOn; $('waves').style.display = soundOn ? '' : 'none'; $('mute').style.display = soundOn ? 'none' : '';
@@ -266,19 +310,19 @@ function show(id, on) { $(id).classList.toggle('hide', !on); }
 function text(t, s) { $('title').textContent = t; $('say').textContent = s; }
 
 function toFill() {
-  phase = 'fill'; done.clear(); progress = 0; pourT = 0; pouring = false;
+  phase = 'fill'; done.clear(); progress = 0; mq = 0; pourT = 0; pouring = false;
   document.querySelectorAll('.item').forEach(b => b.classList.remove('done'));
   setChips(0); text('Fill the mixer!', 'Drag each one into the funnel on top of the truck.');
   $('items').style.opacity = 1; show('items', true); show('hint', true);
   show('mixBtn', false); show('mixBar', false); show('pourBar', false); show('again', false);
-  const w = $('walker'); w.style.transition = 'none'; w.style.left = '22px'; w.style.opacity = 1; w.classList.remove('walking');
+  const w = $('walker'); w.style.transition = 'none'; w.style.left = '14px'; w.style.top = '606px'; w.style.opacity = 1; w.classList.remove('walking');
   $('driver').style.opacity = 0; $('seat').style.opacity = 1;
   $('moldFill').style.height = '0%'; $('stream').style.opacity = 0; show('mold', false);
   $('mixFill').style.width = '0%'; $('mixPct').textContent = '0%';
 }
 function addItem(k) {
   if (done.has(k)) return;
-  done.add(k); glug();
+  done.add(k); itemSound(k);
   const f = $('funnel'); f.classList.remove('jig'); void f.getBBox(); f.classList.add('jig');
   document.querySelector(`.item[data-k="${k}"]`).classList.add('done');
   show('hint', false);
@@ -288,11 +332,12 @@ function walkToTruck() {
   phase = 'walk'; text('All in!', 'Uzair is jumping into the truck…');
   $('items').style.opacity = 0;
   const w = $('walker'); w.style.transition = ''; w.classList.add('walking');
-  requestAnimationFrame(() => { w.style.left = '640px'; });
+  requestAnimationFrame(() => { w.style.left = '250px'; w.style.top = '330px'; });
+  let n = 0; const steps = setInterval(() => { step(n++); if (n > 7) clearInterval(steps); }, 250);
   setTimeout(() => {
     w.style.opacity = 0; w.classList.remove('walking'); thunk();
     $('driver').style.opacity = 1; $('seat').style.opacity = 0;
-    setTimeout(() => { horn(); toMix(); }, 350);
+    starter(); setTimeout(() => { horn(); toMix(); }, 1100);
   }, 2050);
 }
 function toMix() {
@@ -305,10 +350,10 @@ function toReady() {
   setTimeout(() => $('popWrap').classList.add('show'), 500);
 }
 $('pourGo').onclick = () => {
-  $('popWrap').classList.remove('show'); phase = 'pour'; setChips(2);
+  click(); $('popWrap').classList.remove('show'); phase = 'pour'; setChips(2);
   show('mixBtn', false); show('mixBar', false); show('pourBar', true);
   text('Pour!', 'Watch the cement fill the frame.');
-  engine(); pouring = true; $('stream').style.opacity = 1; show('mold', true);
+  engine(); show('mold', true); beeper(); setTimeout(() => { pouring = true; $('stream').style.opacity = 1; burst('lowpass', 1200, 300, .4, .2); }, 900);
 };
 function finish() {
   phase = 'end'; pouring = false; $('stream').style.opacity = 0; cheer(); confetti();
@@ -316,7 +361,7 @@ function finish() {
   text('Great job, Uzair!', 'You built a brand new path!');
   show('pourBar', false); show('again', true);
 }
-$('again').onclick = () => { plop(); toFill(); };
+$('again').onclick = () => { whoosh(); toFill(); };
 $('hornBtn').onclick = horn;
 
 /* ---------- drag / tap ingredients ---------- */
@@ -335,7 +380,7 @@ document.querySelectorAll('.item').forEach(btn => {
   };
   btn.addEventListener('pointerdown', e => {
     if (phase !== 'fill' || done.has(k)) return;
-    e.preventDefault(); btn.setPointerCapture(e.pointerId); st = toStage(e); plop();
+    e.preventDefault(); btn.setPointerCapture(e.pointerId); st = toStage(e); pick();
   });
   btn.addEventListener('pointermove', e => {
     if (!st) return; const p = toStage(e);
@@ -345,7 +390,7 @@ document.querySelectorAll('.item').forEach(btn => {
   const end = e => {
     if (!st) return; const p = toStage(e); st = null;
     if (!ghost) { const r = btn.getBoundingClientRect(), s = stage.getBoundingClientRect(); mkGhost({x: (r.left + r.width / 2 - s.left) / S, y: (r.top + r.height / 2 - s.top) / S}); return fly(); }
-    if (p.x > 410 && p.x < 650 && p.y > 50 && p.y < 260) fly();
+    if ((p.x < 300 && p.y > 270 && p.y < 480) || Math.hypot(p.x - FUNNEL.x, p.y - FUNNEL.y) < 140) fly();
     else { const g = ghost; ghost = null; g.classList.add('fly'); const r = btn.getBoundingClientRect(), s = stage.getBoundingClientRect();
       g.style.left = (r.left + r.width / 2 - s.left) / S + 'px'; g.style.top = (r.top + r.height / 2 - s.top) / S + 'px'; setTimeout(() => g.remove(), 500); }
   };
@@ -354,7 +399,7 @@ document.querySelectorAll('.item').forEach(btn => {
 
 /* ---------- mix button ---------- */
 const mb = $('mixBtn');
-mb.addEventListener('pointerdown', e => { if (phase !== 'mix') return; e.preventDefault(); mb.setPointerCapture(e.pointerId); holding = true; mb.classList.add('held'); });
+mb.addEventListener('pointerdown', e => { if (phase !== 'mix') return; e.preventDefault(); mb.setPointerCapture(e.pointerId); holding = true; mb.classList.add('held'); click(); });
 const release = () => { holding = false; mb.classList.remove('held'); };
 mb.addEventListener('pointerup', release); mb.addEventListener('pointercancel', release); mb.addEventListener('lostpointercapture', release);
 mb.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (phase === 'mix') { holding = true; mb.classList.add('held'); } } });
@@ -364,14 +409,14 @@ mb.addEventListener('keyup', release);
 function puff() {
   if (reduce.matches) return;
   const p = document.createElement('div'); p.className = 'puff';
-  p.style.left = '704px'; p.style.top = '132px'; $('fx').appendChild(p); setTimeout(() => p.remove(), 1000);
+  p.style.left = '264px'; p.style.top = '340px'; $('fx').appendChild(p); setTimeout(() => p.remove(), 1000);
 }
 function confetti() {
   if (reduce.matches) return;
   const cols = ['#f77f00', '#ffc233', '#2a9d4b', '#3a86ff', '#d62828', '#ffffff'];
   for (let i = 0; i < 60; i++) {
     const c = document.createElement('div'); c.className = 'conf';
-    c.style.left = Math.random() * 844 + 'px'; c.style.background = cols[i % cols.length];
+    c.style.left = Math.random() * 390 + 'px'; c.style.background = cols[i % cols.length];
     c.style.animationDelay = Math.random() * .8 + 's'; c.style.animationDuration = 1.8 + Math.random() * 1.4 + 's';
     $('fx').appendChild(c); setTimeout(() => c.remove(), 4200);
   }
@@ -388,6 +433,7 @@ function loop(now) {
   stripes.setAttribute('transform', `translate(${offset.toFixed(1)} 0)`);
   if (phase === 'mix' && speed > .4 && holding) {
     progress = Math.min(1, progress + dt / 6);
+    const q = Math.floor(progress * 4); if (q > mq && q < 4) { mq = q; blip(q); }
     $('mixFill').style.width = (progress * 100) + '%'; $('mixPct').textContent = Math.round(progress * 100) + '%';
     if (progress >= 1) toReady();
   }
